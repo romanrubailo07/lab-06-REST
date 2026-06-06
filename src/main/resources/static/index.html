@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Resume REST API</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; color: #222; max-width: 820px; }
+        h1 { color: #1f3864; }
+        code, pre { background: #f2f2f2; border-radius: 4px; }
+        pre { padding: 12px; overflow-x: auto; }
+        table { border-collapse: collapse; margin: 12px 0; }
+        th, td { border: 1px solid #ccc; padding: 6px 12px; text-align: left; }
+        th { background: #2e5496; color: #fff; }
+        a { color: #2e5496; }
+    </style>
+</head>
+<body>
+<h1>★ Resume REST API</h1>
+<p>REST-сервіс кадрового агентства (варіант 3). Дані повертаються у форматі JSON.</p>
+
+<h3>Доступні ресурси</h3>
+<table>
+    <tr><th>Метод</th><th>Шлях</th><th>Дія</th></tr>
+    <tr><td>GET</td><td>/api/resumes</td><td>перелік усіх резюме</td></tr>
+    <tr><td>GET</td><td>/api/resumes/{id}</td><td>одне резюме</td></tr>
+    <tr><td>POST</td><td>/api/resumes</td><td>створити резюме</td></tr>
+    <tr><td>PUT</td><td>/api/resumes/{id}</td><td>оновити резюме</td></tr>
+    <tr><td>DELETE</td><td>/api/resumes/{id}</td><td>видалити резюме</td></tr>
+</table>
+
+<p>Перейти до списку: <a href="/api/resumes">/api/resumes</a></p>
+
+<h3>Приклади виклику (curl)</h3>
+<pre>
+# усі резюме
+curl http://localhost:8080/api/resumes
+
+# створити резюме
+curl -X POST http://localhost:8080/api/resumes -H "Content-Type: application/json" -d "{\"lastName\":\"Бондаренко\",\"firstName\":\"Олена\",\"specialty\":\"HR-менеджер\",\"age\":26}"
+
+# оновити резюме №1
+curl -X PUT http://localhost:8080/api/resumes/1 -H "Content-Type: application/json" -d "{\"lastName\":\"Шевченко\",\"firstName\":\"Тарас\",\"specialty\":\"Lead Java\",\"desiredSalary\":90000}"
+
+# видалити резюме №2
+curl -X DELETE http://localhost:8080/api/resumes/2
+</pre>
+</body>
+</html>
