@@ -1,0 +1,30 @@
+@startuml
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+skinparam defaultFontName DejaVu Sans
+hide empty members
+
+class "HTTP-клієнт\n(браузер / curl)" as Client
+class ResumeRestController <<RestController>> {
+  +getAll(): List<Resume>
+  +getById(id): ResponseEntity
+  +create(resume): ResponseEntity
+  +update(id, resume): ResponseEntity
+  +delete(id): ResponseEntity
+}
+class ResumeService <<Service>> {
+  +getAll(): List<Resume>
+  +getById(id): Resume
+  +save(r): Resume
+  +delete(id): void
+}
+interface ResumeRepository <<Spring Data>>
+interface "JpaRepository<Resume, Long>" as JR
+class Resume <<Entity>>
+
+Client ..> ResumeRestController : HTTP (JSON)
+ResumeRestController --> ResumeService
+ResumeService --> ResumeRepository
+ResumeRepository --|> JR
+ResumeService ..> Resume
+@enduml

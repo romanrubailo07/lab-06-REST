@@ -1,0 +1,25 @@
+@startuml
+skinparam shadowing false
+skinparam defaultFontName DejaVu Sans
+participant "HTTP-клієнт" as C
+participant ResumeRestController as R
+participant ResumeService as S
+participant "ResumeRepository" as Repo
+database "H2" as DB
+
+== Створення (POST) ==
+C -> R : POST /api/resumes (JSON)
+R -> S : save(resume)
+S -> Repo : save(resume)
+Repo -> DB : INSERT
+DB --> Repo : id
+R --> C : 201 Created + JSON
+
+== Перегляд (GET) ==
+C -> R : GET /api/resumes
+R -> S : getAll()
+S -> Repo : findAll()
+Repo -> DB : SELECT
+DB --> Repo : рядки
+R --> C : 200 OK + JSON-масив
+@enduml
